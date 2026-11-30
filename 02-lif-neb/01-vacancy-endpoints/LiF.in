@@ -1,0 +1,29 @@
+&CONTROL
+    outdir = './LiF/'
+    pseudo_dir = './pseudo'
+    prefix = 'LiF'
+    tprnfor = .true.
+    tstress = .true.
+    calculation = 'scf'
+/
+&SYSTEM
+    ibrav = 2
+    A = 4.03
+    nat = 2
+    ntyp = 2
+    ecutwfc = 30
+    ecutrho = 640
+    occupations = 'fixed'
+/
+&ELECTRONS
+    conv_thr = 1.0d-8
+    mixing_beta = 0.7
+/
+ATOMIC_SPECIES
+    Li 6.941 li_pbesol_v1.4.uspp.F.UPF
+    F 18.998 f_pbesol_v1.4.uspp.F.UPF
+K_POINTS automatic
+    8 8 8 0 0 0
+ATOMIC_POSITIONS crystal
+    Li 0.0 0.0 0.0
+    F 0.5 0.5 0.5 

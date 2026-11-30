@@ -1,0 +1,1753 @@
+<!-- 📡 Signals → https://194-242-56-10.sslip.io/m/gh -->
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>LiF ক্রিস্টাল ডিফিউশন NEB অ্যানিমেশন (AXSF)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --bg-panel: #111a2e;
+      --bg-card: #16223b;
+      --border: #243556;
+      --border-glow: #38bdf8;
+      --text: #e2e8f0;
+      --text-dim: #94a3b8;
+      --accent: #38bdf8;
+      --gold: #fbbf24;
+      --violet: #a855f7;
+      --cyan: #22d3ee;
+      --emerald: #34d399;
+      --rose: #fb7185;
+      --radius: 12px;
+      --font: "Inter", "Hind Siliguri", "Noto Sans Bengali", system-ui, -apple-system, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 18px;
+      background: rgba(17, 26, 46, 0.92);
+      border-bottom: 1px solid var(--border);
+      gap: 12px;
+      flex-shrink: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b 65%, #b45309);
+      box-shadow: 0 0 12px rgba(251, 191, 36, 0.75);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 0.78rem;
+      font-family: inherit;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+      background: #1d2d4e;
+      color: #fff;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #0284c7, #2563eb);
+      border-color: #38bdf8;
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #0ea5e9, #3b82f6);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.35);
+    }
+
+    .btn-gold {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #fde68a;
+    }
+
+    .btn-gold:hover {
+      background: rgba(245, 158, 11, 0.28);
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: flex;
+      flex: 1;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* 3D Viewport */
+    .viewport-wrap {
+      position: relative;
+      flex: 1;
+      min-width: 0;
+      min-height: 280px;
+      background:
+        radial-gradient(circle at 50% 42%, rgba(30, 58, 138, 0.22), transparent 62%),
+        linear-gradient(180deg, #090f1d 0%, #0b1120 100%);
+      overflow: hidden;
+    }
+
+    #crystalCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+
+    #crystalCanvas:active {
+      cursor: grabbing;
+    }
+
+    /* Floating Legend */
+    .legend-float {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid rgba(36, 53, 86, 0.9);
+      backdrop-filter: blur(8px);
+      border-radius: 10px;
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-size: 0.74rem;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      color: #cbd5e1;
+    }
+
+    .swatch {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .swatch-ring {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 2px dashed #34d399;
+      background: rgba(52, 211, 153, 0.14);
+      flex-shrink: 0;
+    }
+
+    /* Saddle Point Badge */
+    .saddle-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(245, 158, 11, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.75);
+      color: #fde68a;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.25);
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: all 0.25s ease;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .saddle-badge.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Hint pill */
+    .hint-pill {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      background: rgba(11, 17, 32, 0.72);
+      border: 1px solid rgba(36, 53, 86, 0.8);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 0.7rem;
+      color: var(--text-dim);
+      pointer-events: none;
+    }
+
+    /* Camera presets floating bottom center */
+    .cam-presets {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 6px;
+      background: rgba(11, 17, 32, 0.78);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+      padding: 4px 6px;
+      border-radius: 10px;
+      z-index: 5;
+    }
+
+    .cam-presets .btn {
+      padding: 4px 9px;
+      font-size: 0.72rem;
+      border-radius: 6px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 340px;
+      background: var(--bg-panel);
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      padding: 12px;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 12px;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Playback row */
+    .playback-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .playback-row .btn-play {
+      flex: 1;
+      justify-content: center;
+    }
+
+    /* Sliders */
+    .slider-group {
+      margin-bottom: 8px;
+    }
+
+    .slider-group:last-child {
+      margin-bottom: 0;
+    }
+
+    .slider-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.73rem;
+      color: var(--text-dim);
+      margin-bottom: 4px;
+    }
+
+    .slider-label strong {
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+      height: 5px;
+    }
+
+    /* Telemetry Grid */
+    .telemetry-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .stat-box {
+      background: rgba(11, 17, 32, 0.55);
+      border: 1px solid rgba(36, 53, 86, 0.75);
+      border-radius: 8px;
+      padding: 7px 9px;
+    }
+
+    .stat-box.full {
+      grid-column: span 2;
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-val.gold {
+      color: var(--gold);
+    }
+
+    .stat-val.cyan {
+      color: var(--cyan);
+    }
+
+    /* Toggle Grid */
+    .toggle-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.73rem;
+      color: #cbd5e1;
+      background: rgba(11, 17, 32, 0.45);
+      border: 1px solid rgba(36, 53, 86, 0.7);
+      border-radius: 8px;
+      padding: 6px 8px;
+      cursor: pointer;
+      user-select: none;
+      transition: border-color 0.15s;
+    }
+
+    .toggle-item:hover {
+      border-color: var(--accent);
+    }
+
+    .toggle-item input {
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+
+    /* Chart Canvas */
+    #forceChart {
+      width: 100%;
+      height: 120px;
+      display: block;
+      background: rgba(11, 17, 32, 0.6);
+      border-radius: 8px;
+      border: 1px solid rgba(36, 53, 86, 0.75);
+      cursor: pointer;
+    }
+
+    .chart-legend {
+      display: flex;
+      gap: 10px;
+      font-size: 0.68rem;
+      color: var(--text-dim);
+      margin-top: 5px;
+    }
+
+    .chart-legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot-sm {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Modal for Custom AXSF */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 680px;
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-box textarea {
+      width: 100%;
+      height: 240px;
+      background: #070d1a;
+      color: #cbd5e1;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.74rem;
+      resize: vertical;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #e2e8f0;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .app-shell {
+        height: auto;
+        min-height: 100vh;
+        overflow-y: auto;
+      }
+      .workspace {
+        flex-direction: column;
+        overflow: visible;
+      }
+      .viewport-wrap {
+        height: 58vh;
+        min-height: 360px;
+      }
+      .sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--border);
+        overflow-y: visible;
+      }
+      .hint-pill {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <h1>LiF ক্রিস্টাল NEB অ্যানিমেশন</h1>
+          <div class="brand-sub">Li-vacancy মাইগ্রেশন • ৭-ধাপ XCrySDen AXSF ভিজ্যুয়ালাইজার</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="btnOpenAxsf" title="কাস্টম AXSF ডাটা পেস্ট করুন">📂 AXSF লোড</button>
+        <button class="btn" id="btnSavePng" title="বর্তমান ফ্রেম PNG হিসেবে সেভ করুন">📷 PNG</button>
+        <button class="btn btn-gold" id="btnDownloadPy" title="Python Matplotlib স্ক্রিপ্ট ডাউনলোড করুন">🐍 Python স্ক্রিপ্ট</button>
+      </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="workspace">
+      <!-- 3D Viewport -->
+      <section class="viewport-wrap" id="viewportWrap">
+        <canvas id="crystalCanvas"></canvas>
+
+        <!-- Legend -->
+        <div class="legend-float">
+          <div class="legend-item">
+            <span class="swatch" style="background: radial-gradient(circle at 35% 35%, #fef08a, #f59e0b);"></span>
+            <span>স্থানান্তরিত Li #2 (মাইগ্রেটিং)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: radial-gradient(circle at 35% 35%, #e9d5ff, #a855f7);"></span>
+            <span>Li আয়ন (৭টি)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch" style="background: radial-gradient(circle at 35% 35%, #cffafe, #22d3ee);"></span>
+            <span>F আয়ন (৮টি)</span>
+          </div>
+          <div class="legend-item">
+            <span class="swatch-ring"></span>
+            <span>শূন্যস্থান (Vacancy)</span>
+          </div>
+        </div>
+
+        <!-- Saddle Point Badge -->
+        <div class="saddle-badge" id="saddleBadge">⚡ স্যাডল পয়েন্ট (Step 4) — F ≈ 0</div>
+
+        <!-- Camera Presets -->
+        <div class="cam-presets">
+          <button class="btn" data-view="iso">Isometric</button>
+          <button class="btn" data-view="xy">XY</button>
+          <button class="btn" data-view="xz">XZ</button>
+          <button class="btn" data-view="yz">YZ</button>
+          <button class="btn" id="btnResetView">রিসেট</button>
+        </div>
+
+        <div class="hint-pill">ড্র্যাগ: ঘোরান • স্ক্রল: জুম</div>
+      </section>
+
+      <!-- Controls Sidebar -->
+      <aside class="sidebar">
+        <!-- Playback Card -->
+        <div class="card">
+          <div class="card-title">
+            <span>প্লেব্যাক কন্ট্রোল</span>
+            <span id="frameBadge" style="color: var(--accent); font-variant-numeric: tabular-nums;">Step 1.00 / 7</span>
+          </div>
+
+          <div class="playback-row">
+            <button class="btn" id="btnPrev" title="পূর্ববর্তী ধাপ">⏮</button>
+            <button class="btn btn-primary btn-play" id="btnPlayPause">⏸ বিরতি</button>
+            <button class="btn" id="btnNext" title="পরবর্তী ধাপ">⏭</button>
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>ধাপ / ফ্রেম (Step)</span>
+              <strong id="lblFrameVal">1.00</strong>
+            </div>
+            <input type="range" id="frameSlider" min="1" max="7" step="0.01" value="1" />
+          </div>
+
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>অ্যানিমেশন গতি (Speed)</span>
+              <strong id="lblSpeedVal">1.0x</strong>
+            </div>
+            <input type="range" id="speedSlider" min="0.2" max="3.0" step="0.1" value="1.0" />
+          </div>
+        </div>
+
+        <!-- Live Telemetry -->
+        <div class="card">
+          <div class="card-title">
+            <span>লাইভ তথ্য (Li #2)</span>
+            <span style="font-size: 0.68rem; color: var(--text-dim);">NEB পথ</span>
+          </div>
+          <div class="telemetry-grid">
+            <div class="stat-box">
+              <div class="stat-label">বর্তমান ধাপ</div>
+              <div class="stat-val cyan" id="telStep">1 / 7</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">অতিক্রান্ত দূরত্ব</div>
+              <div class="stat-val" id="telDisp">0.000 Å</div>
+            </div>
+            <div class="stat-box full">
+              <div class="stat-label">Li #2 এর অবস্থান (x, y, z in Å)</div>
+              <div class="stat-val gold" id="telPos">(-2.003, 2.003, 0.000)</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">বলের মান |F|</div>
+              <div class="stat-val" id="telForce">0.00000</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">পথ বরাবর বল (F∥)</div>
+              <div class="stat-val" id="telForceProj">0.00000</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive 2D Force Chart -->
+        <div class="card">
+          <div class="card-title">
+            <span>Li #2 বল বনাম ধাপ (ক্লিক করে জাম্প করুন)</span>
+          </div>
+          <canvas id="forceChart"></canvas>
+          <div class="chart-legend">
+            <span><i class="dot-sm" style="background: #fbbf24;"></i> |F| (মোট বল)</span>
+            <span><i class="dot-sm" style="background: #38bdf8;"></i> F∥ (মাইগ্রেশন দিক)</span>
+          </div>
+        </div>
+
+        <!-- Display Toggles -->
+        <div class="card">
+          <div class="card-title">
+            <span>দৃশ্যমানতা অপশন</span>
+          </div>
+          <div class="toggle-grid">
+            <label class="toggle-item"><input type="checkbox" id="chkSmooth" checked /> মসৃণ ইন্টারপোলেশন</label>
+            <label class="toggle-item"><input type="checkbox" id="chkLoop" checked /> লুপ (Ping-Pong)</label>
+            <label class="toggle-item"><input type="checkbox" id="chkBonds" checked /> বন্ধন (Bonds)</label>
+            <label class="toggle-item"><input type="checkbox" id="chkCell" checked /> প্রিমিটিভ সেল</label>
+            <label class="toggle-item"><input type="checkbox" id="chkForces" checked /> বল ভেক্টর</label>
+            <label class="toggle-item"><input type="checkbox" id="chkTrail" checked /> গতিপথ (Trail)</label>
+            <label class="toggle-item"><input type="checkbox" id="chkLabels" /> লেবেল</label>
+            <label class="toggle-item"><input type="checkbox" id="chkVacancy" checked /> শূন্যস্থান চিহ্ন</label>
+          </div>
+          <div class="slider-group" style="margin-top: 10px;">
+            <div class="slider-label">
+              <span>বল ভেক্টর স্কেল (Force Scale)</span>
+              <strong id="lblForceScale">65</strong>
+            </div>
+            <input type="range" id="forceScaleSlider" min="15" max="150" step="1" value="65" />
+          </div>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Custom AXSF Modal -->
+  <div class="modal-backdrop" id="axsfModal">
+    <div class="modal-box">
+      <div class="card-title" style="margin-bottom: 0; font-size: 0.92rem;">
+        <span>কাস্টম AXSF ডাটা লোড করুন</span>
+        <button class="btn" id="btnCloseModal">✕</button>
+      </div>
+      <p style="font-size: 0.75rem; color: var(--text-dim);">
+        নিচে যেকোনো XCrySDen `.axsf` ফাইল (PRIMVEC ও PRIMCOORD সহ) পেস্ট করে "পার্স করুন" ক্লিক করুন।
+      </p>
+      <textarea id="axsfTextarea" spellcheck="false"></textarea>
+      <div style="display: flex; justify-content: flex-end; gap: 8px;">
+        <button class="btn" id="btnCancelModal">বাতিল</button>
+        <button class="btn btn-primary" id="btnParseAxsf">পার্স করুন ও লোড করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* =========================================================================
+       1. EXACT EMBEDDED AXSF DATA (VERBATIM)
+    ========================================================================= */
+    const DEFAULT_AXSF = `ANIMSTEPS   7
+ CRYSTAL 
+ PRIMVEC 
+ -4.0065781918  0.0000000000  4.0065781918
+  0.0000000000  4.0065781918  4.0065781918
+ -4.0065781918  4.0065781918  0.0000000000
+ PRIMCOORD   1
+   15  1
+ F   -2.0032890959    2.0032890959    2.0032890959    0.0000000000    0.0000000000    0.0000000000
+Li   -2.0032890959    2.0032890959    0.0000000000   -0.0000000000   -0.0000000000    0.0000000000
+ F   -4.0065781918    4.0065781918    2.0780001647    0.0000000000    0.0000000000   -0.0000119297
+Li    0.0000000000    2.0032890959    2.0032890959   -0.0000000000   -0.0000000000    0.0000000000
+ F   -2.0780001647    4.0065781918    4.0065781918    0.0000119297   -0.0000000000    0.0000000000
+Li   -2.0032890959    4.0065781918    2.0032890959    0.0000000000    0.0000000000    0.0000000000
+ F   -4.0065781918    5.9351562189    4.0065781918    0.0000000000    0.0000119297    0.0000000000
+Li   -2.0032890959    0.0000000000    2.0032890959    0.0000000000   -0.0000000000    0.0000000000
+ F   -4.0065781918    2.0780001647    4.0065781918    0.0000000000   -0.0000119297    0.0000000000
+Li   -4.0065781918    2.0032890959    2.0032890959    0.0000000000    0.0000000000    0.0000000000
+ F   -5.9351562189    4.0065781918    4.0065781918   -0.0000119297   -0.0000000000    0.0000000000
+Li   -2.0032890959    2.0032890959    4.0065781918    0.0000000000    0.0000000000    0.0000000000
+ F   -4.0065781918    4.0065781918    5.9351562189   -0.0000000000   -0.0000000000    0.0000119297
+Li   -4.0065781918    4.0065781918    4.0065781918    0.0000000000    0.0000000000    0.0000000000
+ F   -6.0098672877    6.0098672877    6.0098672877    0.0000000000    0.0000000000   -0.0000000000
+ PRIMCOORD   2
+   15  1
+ F   -1.9598660511    1.9598660511    1.9507560680   -0.0001042017    0.0001042017    0.0010956702
+Li   -1.6903634891    1.6903634891   -0.0000000000   -0.0109800548    0.0109800548    0.0000000000
+ F   -3.9979250316    3.9979250316    2.0617678922    0.0017773159   -0.0017773159    0.0015619235
+Li    0.0538631529    2.0288885642    2.0980012966   -0.0002023259   -0.0014116076   -0.0012665814
+ F   -2.0630821961    3.9106713540    4.0065781918    0.0022774302    0.0019244778   -0.0000000000
+Li   -2.0288885642    3.9527150389    1.9085768952    0.0014116076    0.0002023259    0.0012665814
+ F   -4.0119039819    5.9098618819    4.0065781918    0.0019400880   -0.0012245131    0.0000000000
+Li   -2.0288885642   -0.0538631529    2.0980012966    0.0014116076    0.0002023259   -0.0012665814
+ F   -3.9106713540    2.0630821961    4.0065781918   -0.0019244778   -0.0022774302    0.0000000000
+Li   -3.9527150389    2.0288885642    1.9085768952   -0.0002023259   -0.0014116076    0.0012665814
+ F   -5.9098618819    4.0119039819    4.0065781918    0.0012245131   -0.0019400880    0.0000000000
+Li   -1.9735853301    1.9735853301    4.0065781918   -0.0001475645    0.0001475645    0.0000000000
+ F   -3.9979250316    3.9979250316    5.9513884914    0.0017773159   -0.0017773159   -0.0015619235
+Li   -3.9978285701    3.9978285701    4.0065781918    0.0018452742   -0.0018452742    0.0000000000
+ F   -5.9664442429    5.9664442429    6.0624003156   -0.0001042017    0.0001042017   -0.0010956702
+ PRIMCOORD   3
+   15  1
+ F   -1.9435417503    1.9435417503    1.9167055007    0.0007149540   -0.0007149540   -0.0022548067
+Li   -1.3513057547    1.3513057547   -0.0000000000   -0.0188269179    0.0188269179    0.0000000000
+ F   -4.0210186019    4.0210186019    2.0141843636    0.0023135799   -0.0023135799    0.0032590387
+Li    0.0765111092    2.0590630614    2.1524447829    0.0002893860   -0.0011382803   -0.0003227785
+ F   -2.1060462656    3.8344554826    4.0065781918    0.0038082809   -0.0006792186    0.0000000000
+Li   -2.0590630614    3.9300670826    1.8541334089    0.0011382803   -0.0002893860    0.0003227785
+ F   -4.0536715987    5.9168736585    4.0065781918    0.0011742354   -0.0018431910   -0.0000000000
+Li   -2.0590630614   -0.0765111092    2.1524447829    0.0011382803   -0.0002893860   -0.0003227785
+ F   -3.8344554826    2.1060462656    4.0065781918    0.0006792186   -0.0038082809    0.0000000000
+Li   -3.9300670826    2.0590630614    1.8541334089    0.0002893860   -0.0011382803    0.0003227785
+ F   -5.9168736585    4.0536715987    4.0065781918    0.0018431910   -0.0011742354    0.0000000000
+Li   -1.9593858843    1.9593858843    4.0065781918    0.0006115393   -0.0006115393    0.0000000000
+ F   -4.0210186019    4.0210186019    5.9989720200    0.0023135799   -0.0023135799   -0.0032590387
+Li   -4.0176105572    4.0176105572    4.0065781918    0.0017980523   -0.0017980523    0.0000000000
+ F   -5.9501199421    5.9501199421    6.0964508829    0.0007149540   -0.0007149540    0.0022548067
+ PRIMCOORD   4
+   15  1
+ F   -1.9566791416    1.9566791416    1.9514733727   -0.0002227996    0.0002227996   -0.0004342155
+Li   -1.0016457043    1.0016457043   -0.0000000000    0.0000000000    0.0000000000    0.0000000000
+ F   -4.0531880652    4.0531880652    1.9514739038    0.0002227996   -0.0002227996   -0.0004342155
+Li    0.0746793073    2.0779683592    2.1684444818    0.0000357881    0.0000357881    0.0004758985
+ F   -2.1719977066    3.8378696663    4.0065781918    0.0003029652    0.0003029652    0.0000000000
+Li   -2.0779683592    3.9318988845    1.8381337100   -0.0000357881   -0.0000357881   -0.0004758985
+ F   -4.0806506294    5.9357944276    4.0065781918   -0.0006230658   -0.0006230658    0.0000000000
+Li   -2.0779683592   -0.0746793073    2.1684444818   -0.0000357881   -0.0000357881    0.0004758985
+ F   -3.8378696663    2.1719977066    4.0065781918   -0.0003029652   -0.0003029652    0.0000000000
+Li   -3.9318988845    2.0779683592    1.8381337100    0.0000357881    0.0000357881   -0.0004758985
+ F   -5.9357944276    4.0806506294    4.0065781918    0.0006230658    0.0006230658    0.0000000000
+Li   -1.9681349051    1.9681349051    4.0065781918   -0.0000454414    0.0000454414   -0.0000000000
+ F   -4.0531880652    4.0531880652    6.0616824798    0.0002227996   -0.0002227996    0.0004342155
+Li   -4.0417323455    4.0417323455    4.0065781918    0.0000454414   -0.0000454414   -0.0000000000
+ F   -5.9632573334    5.9632573334    6.0616830109   -0.0002227996    0.0002227996    0.0004342155
+ PRIMCOORD   5
+   15  1
+ F   -1.9888474703    1.9888474703    2.0141846111   -0.0023134550    0.0023134550    0.0032590832
+Li   -0.6519834841    0.6519834841   -0.0000000000    0.0188268737   -0.0188268737    0.0000000000
+ F   -4.0663268139    4.0663268139    1.9167056013   -0.0007150280    0.0007150280   -0.0022547231
+Li    0.0557767014    2.0798025525    2.1524450574   -0.0011380852    0.0002895415   -0.0003227104
+ F   -2.1754119686    3.9038206457    4.0065781918   -0.0006792041    0.0038082353    0.0000000000
+Li   -2.0798025525    3.9508014904    1.8541331344   -0.0002895415    0.0011380852    0.0003227104
+ F   -4.0995715925    5.9627746277    4.0065781918   -0.0018431832    0.0011743364    0.0000000000
+Li   -2.0798025525   -0.0557767014    2.1524450574   -0.0002895415    0.0011380852   -0.0003227104
+ F   -3.9038206457    2.1754119686    4.0065781918   -0.0038082353    0.0006792041    0.0000000000
+Li   -3.9508014904    2.0798025525    1.8541331344   -0.0011380852    0.0002895415    0.0003227104
+ F   -5.9627746277    4.0995715925    4.0065781918   -0.0011743364    0.0018431832   -0.0000000000
+Li   -1.9922571098    1.9922571098    4.0065781918   -0.0017980963    0.0017980963    0.0000000000
+ F   -4.0663268139    4.0663268139    6.0964507823   -0.0007150280    0.0007150280    0.0022547231
+Li   -4.0504819738    4.0504819738    4.0065781918   -0.0006115990    0.0006115990    0.0000000000
+ F   -5.9954256621    5.9954256621    5.9989717725   -0.0023134550    0.0023134550   -0.0032590832
+ PRIMCOORD   6
+   15  1
+ F   -2.0119447444    2.0119447444    2.0617669882   -0.0017775912    0.0017775912    0.0015618252
+Li   -0.3129272785    0.3129272785   -0.0000000000    0.0109802946   -0.0109802946    0.0000000000
+ F   -4.0500002111    4.0500002111    1.9507557306    0.0001043488   -0.0001043488    0.0010955822
+Li    0.0255953282    2.0571504847    2.0980016557   -0.0014117389   -0.0002024530   -0.0012664970
+ F   -2.0991958936    3.9467867793    4.0065781918    0.0019244591    0.0022775778   -0.0000000000
+Li   -2.0571504847    3.9809828636    1.9085765361    0.0002024530    0.0014117389    0.0012664970
+ F   -4.1065867380    6.0045410752    4.0065781918   -0.0012247028    0.0019399851    0.0000000000
+Li   -2.0571504847   -0.0255953282    2.0980016557    0.0002024530    0.0014117389   -0.0012664970
+ F   -3.9467867793    2.0991958936    4.0065781918   -0.0022775778   -0.0019244591    0.0000000000
+Li   -3.9809828636    2.0571504847    1.9085765361   -0.0014117389   -0.0002024530    0.0012664970
+ F   -6.0045410752    4.1065867380    4.0065781918   -0.0019399851    0.0012247028    0.0000000000
+Li   -2.0120399038    2.0120399038    4.0065781918   -0.0018452719    0.0018452719    0.0000000000
+ F   -4.0500002111    4.0500002111    6.0624006530    0.0001043488   -0.0001043488   -0.0010955822
+Li   -4.0362798415    4.0362798415    4.0065781918    0.0001478406   -0.0001478406    0.0000000000
+ F   -6.0185229362    6.0185229362    5.9513893954   -0.0017775912    0.0017775912   -0.0015618252
+ PRIMCOORD   7
+   15  1
+ F   -2.0032890959    2.0032890959    2.0779995547    0.0000000000    0.0000000000    0.0000728181
+Li    0.0000000000    0.0000000000    0.0000000000    0.0000000000    0.0000000000    0.0000000000
+ F   -4.0065781918    4.0065781918    2.0032890959    0.0000000000    0.0000000000    0.0000000000
+Li    0.0000000000    2.0032890959    2.0032890959   -0.0000000000   -0.0000000000   -0.0000000000
+ F   -2.0032890959    3.9318677330    4.0065781918    0.0000000000   -0.0000728181    0.0000000000
+Li   -2.0032890959    4.0065781918    2.0032890959   -0.0000000000   -0.0000000000   -0.0000000000
+ F   -4.0812886506    6.0098672877    4.0065781918   -0.0000728181    0.0000000000    0.0000000000
+Li   -2.0032890959    0.0000000000    2.0032890959   -0.0000000000   -0.0000000000    0.0000000000
+ F   -3.9318677330    2.0032890959    4.0065781918    0.0000728181    0.0000000000   -0.0000000000
+Li   -4.0065781918    2.0032890959    2.0032890959    0.0000000000   -0.0000000000    0.0000000000
+ F   -6.0098672877    4.0812886506    4.0065781918    0.0000000000    0.0000728181    0.0000000000
+Li   -2.0032890959    2.0032890959    4.0065781918    0.0000000000    0.0000000000   -0.0000000000
+ F   -4.0065781918    4.0065781918    6.0098672877   -0.0000000000   -0.0000000000   -0.0000000000
+Li   -4.0065781918    4.0065781918    4.0065781918    0.0000000000    0.0000000000   -0.0000000000
+ F   -6.0098672877    6.0098672877    5.9351568289    0.0000000000    0.0000000000   -0.0000728181`;
+
+    /* =========================================================================
+       2. AXSF PARSER
+    ========================================================================= */
+    function parseAXSF(text) {
+      const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length > 0);
+      let primvec = [];
+      let frames = [];
+      let i = 0;
+
+      while (i < lines.length) {
+        const line = lines[i];
+        if (line.startsWith('PRIMVEC')) {
+          primvec = [];
+          for (let k = 1; k <= 3 && i + k < lines.length; k++) {
+            const parts = lines[i + k].split(/\s+/).map(Number);
+            if (parts.length >= 3) primvec.push([parts[0], parts[1], parts[2]]);
+          }
+          i += 4;
+          continue;
+        }
+        if (line.startsWith('PRIMCOORD')) {
+          i++;
+          if (i >= lines.length) break;
+          const countParts = lines[i].split(/\s+/).map(Number);
+          const nAtoms = countParts[0];
+          i++;
+          const atoms = [];
+          for (let a = 0; a < nAtoms && i < lines.length; a++, i++) {
+            const p = lines[i].split(/\s+/);
+            if (p.length >= 4) {
+              atoms.push({
+                index: a + 1,
+                sym: p[0],
+                x: parseFloat(p[1]),
+                y: parseFloat(p[2]),
+                z: parseFloat(p[3]),
+                fx: p.length >= 7 ? parseFloat(p[4]) : 0,
+                fy: p.length >= 7 ? parseFloat(p[5]) : 0,
+                fz: p.length >= 7 ? parseFloat(p[6]) : 0
+              });
+            }
+          }
+          if (atoms.length > 0) frames.push(atoms);
+          continue;
+        }
+        i++;
+      }
+
+      if (frames.length === 0) {
+        throw new Error('কোনো PRIMCOORD ডাটা পাওয়া যায়নি।');
+      }
+
+      // Detect migrating atom (largest total displacement between frame 0 and last frame)
+      let migIdx = 0;
+      let maxDist = -1;
+      const f0 = frames[0];
+      const fLast = frames[frames.length - 1];
+      for (let a = 0; a < Math.min(f0.length, fLast.length); a++) {
+        const dx = fLast[a].x - f0[a].x;
+        const dy = fLast[a].y - f0[a].y;
+        const dz = fLast[a].z - f0[a].z;
+        const d = Math.hypot(dx, dy, dz);
+        if (d > maxDist) {
+          maxDist = d;
+          migIdx = a;
+        }
+      }
+
+      // Compute centroid across frame 0
+      let cx = 0, cy = 0, cz = 0;
+      for (const atom of f0) {
+        cx += atom.x; cy += atom.y; cz += atom.z;
+      }
+      cx /= f0.length; cy /= f0.length; cz /= f0.length;
+
+      // Unit migration vector
+      const ux = fLast[migIdx].x - f0[migIdx].x;
+      const uy = fLast[migIdx].y - f0[migIdx].y;
+      const uz = fLast[migIdx].z - f0[migIdx].z;
+      const uLen = Math.hypot(ux, uy, uz) || 1;
+      const migUnit = [ux / uLen, uy / uLen, uz / uLen];
+
+      return { primvec, frames, migIdx, centroid: [cx, cy, cz], migUnit };
+    }
+
+    /* =========================================================================
+       3. STATE & CONTROLS
+    ========================================================================= */
+    let data = parseAXSF(DEFAULT_AXSF);
+    let currentStep = 1.0; // 1.0 to N
+    let isPlaying = true;
+    let playDir = 1;
+    let speed = 1.0;
+    let lastTime = performance.now();
+
+    // Camera (yaw/pitch in radians, zoom multiplier)
+    const cam = {
+      yaw: 0.72,
+      pitch: 0.48,
+      zoom: 1.0,
+      targetYaw: 0.72,
+      targetPitch: 0.48
+    };
+
+    const opts = {
+      smooth: true,
+      loop: true,
+      bonds: true,
+      cell: true,
+      forces: true,
+      trail: true,
+      labels: false,
+      vacancy: true,
+      forceScale: 65
+    };
+
+    const canvas = document.getElementById('crystalCanvas');
+    const ctx = canvas.getContext('2d');
+    const chartCanvas = document.getElementById('forceChart');
+    const chartCtx = chartCanvas.getContext('2d');
+
+    /* =========================================================================
+       4. INTERPOLATION (Catmull-Rom cubic spline & Linear)
+    ========================================================================= */
+    function catmullRom(p0, p1, p2, p3, t) {
+      const t2 = t * t;
+      const t3 = t2 * t;
+      return 0.5 * (
+        (2 * p1) +
+        (-p0 + p2) * t +
+        (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 +
+        (-p0 + 3 * p1 - 3 * p2 + p3) * t3
+      );
+    }
+
+    function getInterpolatedAtoms(stepVal) {
+      const nFrames = data.frames.length;
+      if (!opts.smooth || nFrames < 2) {
+        const idx = Math.max(0, Math.min(nFrames - 1, Math.round(stepVal) - 1));
+        return data.frames[idx];
+      }
+      const clamped = Math.max(1, Math.min(nFrames, stepVal));
+      const i1 = Math.floor(clamped) - 1;
+      const i2 = Math.min(nFrames - 1, i1 + 1);
+      const t = clamped - 1 - i1;
+      if (t < 1e-6 || i1 === i2) return data.frames[i1];
+
+      const i0 = Math.max(0, i1 - 1);
+      const i3 = Math.min(nFrames - 1, i2 + 1);
+
+      const f0 = data.frames[i0];
+      const f1 = data.frames[i1];
+      const f2 = data.frames[i2];
+      const f3 = data.frames[i3];
+
+      const out = [];
+      for (let a = 0; a < f1.length; a++) {
+        out.push({
+          index: f1[a].index,
+          sym: f1[a].sym,
+          x: catmullRom(f0[a].x, f1[a].x, f2[a].x, f3[a].x, t),
+          y: catmullRom(f0[a].y, f1[a].y, f2[a].y, f3[a].y, t),
+          z: catmullRom(f0[a].z, f1[a].z, f2[a].z, f3[a].z, t),
+          fx: catmullRom(f0[a].fx, f1[a].fx, f2[a].fx, f3[a].fx, t),
+          fy: catmullRom(f0[a].fy, f1[a].fy, f2[a].fy, f3[a].fy, t),
+          fz: catmullRom(f0[a].fz, f1[a].fz, f2[a].fz, f3[a].fz, t)
+        });
+      }
+      return out;
+    }
+
+    /* =========================================================================
+       5. 3D PROJECTION & CAMERA MATH
+    ========================================================================= */
+    function project3D(x, y, z, width, height, scale) {
+      const rx = x - data.centroid[0];
+      const ry = y - data.centroid[1];
+      const rz = z - data.centroid[2];
+
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+
+      // Rotate around Y (yaw)
+      const x1 = rx * cy - rz * sy;
+      const z1 = rx * sy + rz * cy;
+      // Rotate around X (pitch)
+      const y2 = ry * cp - z1 * sp;
+      const z2 = ry * sp + z1 * cp;
+
+      const persp = 18 / (18 - z2 * 0.65);
+      return {
+        sx: width * 0.5 + x1 * scale * persp,
+        sy: height * 0.5 - y2 * scale * persp,
+        z: z2,
+        persp
+      };
+    }
+
+    function rotateVecOnly(vx, vy, vz) {
+      const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw);
+      const cp = Math.cos(cam.pitch), sp = Math.sin(cam.pitch);
+      const x1 = vx * cy - vz * sy;
+      const z1 = vx * sy + vz * cy;
+      const y2 = vy * cp - z1 * sp;
+      const z2 = vy * sp + z1 * cp;
+      return { x: x1, y: -y2, z: z2 };
+    }
+
+    /* =========================================================================
+       6. DRAWING HELPERS (Spheres, Bonds, Arrows, Unit Cell, Axes Triad)
+    ========================================================================= */
+    function drawGlossySphere(sx, sy, radius, baseColor, lightColor, darkColor, isMig) {
+      if (isMig) {
+        // Glowing golden halo
+        const halo = ctx.createRadialGradient(sx, sy, radius * 0.5, sx, sy, radius * 2.1);
+        halo.addColorStop(0, 'rgba(251, 191, 36, 0.45)');
+        halo.addColorStop(0.55, 'rgba(245, 158, 11, 0.14)');
+        halo.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius * 2.1, 0, Math.PI * 2);
+        ctx.fillStyle = halo;
+        ctx.fill();
+      }
+
+      const gx = sx - radius * 0.34;
+      const gy = sy - radius * 0.34;
+      const grad = ctx.createRadialGradient(gx, gy, radius * 0.08, sx, sy, radius);
+      grad.addColorStop(0, lightColor);
+      grad.addColorStop(0.45, baseColor);
+      grad.addColorStop(1, darkColor);
+
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Subtle rim light
+      ctx.lineWidth = isMig ? 1.8 : 0.8;
+      ctx.strokeStyle = isMig ? 'rgba(254, 240, 138, 0.85)' : 'rgba(255, 255, 255, 0.18)';
+      ctx.stroke();
+
+      // Specular highlight dot
+      ctx.beginPath();
+      ctx.ellipse(sx - radius * 0.32, sy - radius * 0.32, radius * 0.22, radius * 0.13, -0.7, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
+      ctx.fill();
+    }
+
+    function drawArrow3D(p1, p2, color, width) {
+      const dx = p2.sx - p1.sx;
+      const dy = p2.sy - p1.sy;
+      const len = Math.hypot(dx, dy);
+      if (len < 3) return;
+      const angle = Math.atan2(dy, dx);
+      const headLen = Math.min(11, Math.max(6, len * 0.32));
+
+      ctx.save();
+      ctx.strokeStyle = color;
+      ctx.fillStyle = color;
+      ctx.lineWidth = width;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.moveTo(p1.sx, p1.sy);
+      ctx.lineTo(p2.sx, p2.sy);
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(p2.sx, p2.sy);
+      ctx.lineTo(p2.sx - headLen * Math.cos(angle - 0.45), p2.sy - headLen * Math.sin(angle - 0.45));
+      ctx.lineTo(p2.sx - headLen * Math.cos(angle + 0.45), p2.sy - headLen * Math.sin(angle + 0.45));
+      ctx.closePath();
+      ctx.fill();
+      ctx.restore();
+    }
+
+    function drawUnitCell(w, h, scale) {
+      if (!opts.cell || data.primvec.length !== 3) return;
+      const [a1, a2, a3] = data.primvec;
+      const add = (u, v) => [u[0] + v[0], u[1] + v[1], u[2] + v[2]];
+      const o = [0, 0, 0];
+      const v1 = a1, v2 = a2, v3 = a3;
+      const v12 = add(a1, a2), v13 = add(a1, a3), v23 = add(a2, a3);
+      const v123 = add(v12, a3);
+
+      const corners = [o, v1, v2, v3, v12, v13, v23, v123].map(c =>
+        project3D(c[0], c[1], c[2], w, h, scale)
+      );
+      const edges = [
+        [0, 1], [0, 2], [0, 3],
+        [1, 4], [1, 5], [2, 4], [2, 6],
+        [3, 5], [3, 6], [4, 7], [5, 7], [6, 7]
+      ];
+
+      ctx.save();
+      ctx.strokeStyle = 'rgba(148, 163, 184, 0.34)';
+      ctx.lineWidth = 1.2;
+      ctx.setLineDash([5, 4]);
+      for (const [i, j] of edges) {
+        ctx.beginPath();
+        ctx.moveTo(corners[i].sx, corners[i].sy);
+        ctx.lineTo(corners[j].sx, corners[j].sy);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawAxesTriad(h) {
+      const ox = 56;
+      const oy = h - 56;
+      const axisLen = 34;
+      const axes = [
+        { v: [1, 0, 0], label: 'X', color: '#f87171' },
+        { v: [0, 1, 0], label: 'Y', color: '#4ade80' },
+        { v: [0, 0, 1], label: 'Z', color: '#60a5fa' }
+      ];
+      const rotated = axes.map(a => ({ ...a, r: rotateVecOnly(a.v[0], a.v[1], a.v[2]) }))
+                          .sort((a, b) => a.r.z - b.r.z);
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(ox, oy, 42, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(11, 17, 32, 0.65)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(36, 53, 86, 0.8)';
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      for (const a of rotated) {
+        const ex = ox + a.r.x * axisLen;
+        const ey = oy + a.r.y * axisLen;
+        ctx.beginPath();
+        ctx.moveTo(ox, oy);
+        ctx.lineTo(ex, ey);
+        ctx.strokeStyle = a.color;
+        ctx.lineWidth = 2.2;
+        ctx.stroke();
+
+        ctx.fillStyle = a.color;
+        ctx.font = 'bold 11px system-ui, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(a.label, ox + a.r.x * (axisLen + 10), oy + a.r.y * (axisLen + 10));
+      }
+      ctx.restore();
+    }
+
+    /* =========================================================================
+       7. MAIN 3D RENDER LOOP
+    ========================================================================= */
+    function resizeCanvas() {
+      const wrap = document.getElementById('viewportWrap');
+      const dpr = window.devicePixelRatio || 1;
+      const rect = wrap.getBoundingClientRect();
+      canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Chart canvas
+      const crect = chartCanvas.getBoundingClientRect();
+      chartCanvas.width = Math.max(1, Math.floor(crect.width * dpr));
+      chartCanvas.height = Math.max(1, Math.floor(crect.height * dpr));
+      chartCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function render3D() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.width / dpr;
+      const h = canvas.height / dpr;
+      ctx.clearRect(0, 0, w, h);
+
+      const scale = Math.min(w, h) * 0.115 * cam.zoom;
+      const atoms = getInterpolatedAtoms(currentStep);
+
+      // Smooth camera easing
+      cam.yaw += (cam.targetYaw - cam.yaw) * 0.18;
+      cam.pitch += (cam.targetPitch - cam.pitch) * 0.18;
+
+      // 1. Unit cell wireframe
+      drawUnitCell(w, h, scale);
+
+      // 2. Vacancy markers (start & end positions of migrating atom)
+      if (opts.vacancy) {
+        const startAtom = data.frames[0][data.migIdx];
+        const endAtom = data.frames[data.frames.length - 1][data.migIdx];
+        const prog = (currentStep - 1) / Math.max(1, data.frames.length - 1);
+
+        const drawVac = (atom, alpha, label) => {
+          const p = project3D(atom.x, atom.y, atom.z, w, h, scale);
+          const rad = 14 * p.persp * cam.zoom;
+          ctx.save();
+          ctx.beginPath();
+          ctx.arc(p.sx, p.sy, rad, 0, Math.PI * 2);
+          ctx.setLineDash([4, 3]);
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = `rgba(52, 211, 153, ${alpha})`;
+          ctx.fillStyle = `rgba(52, 211, 153, ${alpha * 0.16})`;
+          ctx.fill();
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = `rgba(167, 243, 208, ${Math.min(1, alpha + 0.15)})`;
+          ctx.font = 'bold 10px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillText(label, p.sx, p.sy + rad + 11);
+          ctx.restore();
+        };
+
+        drawVac(startAtom, 0.25 + 0.7 * prog, 'শূন্যস্থান (শুরু)');
+        drawVac(endAtom, 0.25 + 0.7 * (1 - prog), 'শূন্যস্থান (শেষ)');
+      }
+
+      // 3. Migration Trail
+      if (opts.trail) {
+        const trailPts = data.frames.map((f, idx) => ({
+          step: idx + 1,
+          ...project3D(f[data.migIdx].x, f[data.migIdx].y, f[data.migIdx].z, w, h, scale)
+        }));
+        ctx.save();
+        ctx.beginPath();
+        trailPts.forEach((pt, i) => {
+          if (i === 0) ctx.moveTo(pt.sx, pt.sy);
+          else ctx.lineTo(pt.sx, pt.sy);
+        });
+        ctx.strokeStyle = 'rgba(251, 191, 36, 0.75)';
+        ctx.lineWidth = 2.6;
+        ctx.setLineDash([6, 4]);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        trailPts.forEach(pt => {
+          ctx.beginPath();
+          ctx.arc(pt.sx, pt.sy, pt.step === 4 ? 4.5 : 3, 0, Math.PI * 2);
+          ctx.fillStyle = pt.step === 4 ? '#f97316' : '#fde047';
+          ctx.fill();
+        });
+        ctx.restore();
+      }
+
+      // 4. Project all atoms
+      const projected = atoms.map((a, idx) => ({
+        atom: a,
+        idx,
+        isMig: idx === data.migIdx,
+        ...project3D(a.x, a.y, a.z, w, h, scale)
+      }));
+
+      // 5. Build drawable queue (bonds + atoms + force vectors) for painter's depth sorting
+      const queue = [];
+
+      if (opts.bonds) {
+        const BOND_CUTOFF = 2.38; // Genuine Li-F ionic bond (~2.003 Å)
+        for (let i = 0; i < atoms.length; i++) {
+          for (let j = i + 1; j < atoms.length; j++) {
+            if (atoms[i].sym === atoms[j].sym) continue;
+            const d = Math.hypot(
+              atoms[i].x - atoms[j].x,
+              atoms[i].y - atoms[j].y,
+              atoms[i].z - atoms[j].z
+            );
+            if (d <= BOND_CUTOFF) {
+              const p1 = projected[i];
+              const p2 = projected[j];
+              queue.push({
+                type: 'bond',
+                z: (p1.z + p2.z) * 0.5 - 0.15,
+                p1, p2, d,
+                isMigBond: p1.isMig || p2.isMig
+              });
+            }
+          }
+        }
+      }
+
+      for (const p of projected) {
+        queue.push({ type: 'atom', z: p.z, p });
+      }
+
+      queue.sort((a, b) => a.z - b.z);
+
+      // 6. Execute draw queue
+      for (const item of queue) {
+        if (item.type === 'bond') {
+          const { p1, p2, isMigBond } = item;
+          ctx.save();
+          ctx.beginPath();
+          ctx.moveTo(p1.sx, p1.sy);
+          ctx.lineTo(p2.sx, p2.sy);
+          ctx.strokeStyle = isMigBond ? 'rgba(251, 191, 36, 0.45)' : 'rgba(148, 163, 184, 0.38)';
+          ctx.lineWidth = isMigBond ? 2.6 : 2.0;
+          ctx.lineCap = 'round';
+          ctx.stroke();
+          ctx.restore();
+        } else {
+          const p = item.p;
+          const a = p.atom;
+          const baseR = a.sym === 'F' ? 14.5 : (p.isMig ? 15.5 : 13.0);
+          const r = baseR * p.persp * Math.min(1.45, Math.max(0.55, cam.zoom));
+
+          if (p.isMig) {
+            drawGlossySphere(p.sx, p.sy, r, '#f59e0b', '#fef9c3', '#92400e', true);
+          } else if (a.sym === 'Li') {
+            drawGlossySphere(p.sx, p.sy, r, '#a855f7', '#f3e8ff', '#581c87', false);
+          } else {
+            drawGlossySphere(p.sx, p.sy, r, '#22d3ee', '#ecfeff', '#155e75', false);
+          }
+
+          // Force vector arrow
+          if (opts.forces) {
+            const fMag = Math.hypot(a.fx, a.fy, a.fz);
+            if (fMag > 0.0005) {
+              const p2 = project3D(
+                a.x + a.fx * opts.forceScale,
+                a.y + a.fy * opts.forceScale,
+                a.z + a.fz * opts.forceScale,
+                w, h, scale
+              );
+              drawArrow3D(p, p2, p.isMig ? '#fde047' : '#fb7185', p.isMig ? 2.8 : 1.9);
+            }
+          }
+
+          // Label
+          if (opts.labels) {
+            ctx.save();
+            ctx.font = 'bold 10px system-ui, sans-serif';
+            ctx.fillStyle = p.isMig ? '#fef08a' : '#f1f5f9';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText(`${a.sym}${a.index}`, p.sx, p.sy - r - 8);
+            ctx.restore();
+          }
+        }
+      }
+
+      // 7. Axes Triad
+      drawAxesTriad(h);
+
+      // 8. Telemetry & Chart sync
+      updateTelemetry(atoms);
+      renderForceChart();
+    }
+
+    function updateTelemetry(atoms) {
+      const m = atoms[data.migIdx];
+      const m0 = data.frames[0][data.migIdx];
+      const disp = Math.hypot(m.x - m0.x, m.y - m0.y, m.z - m0.z);
+      const fMag = Math.hypot(m.fx, m.fy, m.fz);
+      const fProj = m.fx * data.migUnit[0] + m.fy * data.migUnit[1] + m.fz * data.migUnit[2];
+
+      document.getElementById('frameBadge').textContent = `Step ${currentStep.toFixed(2)} / ${data.frames.length}`;
+      document.getElementById('lblFrameVal').textContent = currentStep.toFixed(2);
+      document.getElementById('telStep').textContent = `${Math.round(currentStep)} / ${data.frames.length}`;
+      document.getElementById('telDisp').textContent = `${disp.toFixed(3)} Å`;
+      document.getElementById('telPos').textContent = `(${m.x.toFixed(3)}, ${m.y.toFixed(3)}, ${m.z.toFixed(3)})`;
+      document.getElementById('telForce').textContent = fMag.toFixed(5);
+      document.getElementById('telForceProj').textContent = fProj.toFixed(5);
+
+      const saddleBadge = document.getElementById('saddleBadge');
+      if (Math.abs(currentStep - 4.0) < 0.35 && data.frames.length === 7) {
+        saddleBadge.classList.add('visible');
+      } else {
+        saddleBadge.classList.remove('visible');
+      }
+    }
+
+    /* =========================================================================
+       8. INTERACTIVE 2D FORCE CHART
+    ========================================================================= */
+    function renderForceChart() {
+      const dpr = window.devicePixelRatio || 1;
+      const w = chartCanvas.width / dpr;
+      const h = chartCanvas.height / dpr;
+      chartCtx.clearRect(0, 0, w, h);
+
+      const pad = { l: 34, r: 12, t: 12, b: 22 };
+      const cw = w - pad.l - pad.r;
+      const ch = h - pad.t - pad.b;
+      const n = data.frames.length;
+
+      const fMags = [];
+      const fProjs = [];
+      let maxAbs = 0.001;
+      for (const f of data.frames) {
+        const m = f[data.migIdx];
+        const mag = Math.hypot(m.fx, m.fy, m.fz);
+        const proj = m.fx * data.migUnit[0] + m.fy * data.migUnit[1] + m.fz * data.migUnit[2];
+        fMags.push(mag);
+        fProjs.push(proj);
+        maxAbs = Math.max(maxAbs, Math.abs(mag), Math.abs(proj));
+      }
+
+      const xOf = step => pad.l + ((step - 1) / Math.max(1, n - 1)) * cw;
+      const yOf = val => pad.t + ch * 0.5 - (val / (maxAbs * 1.15)) * (ch * 0.45);
+
+      // Zero line
+      chartCtx.strokeStyle = 'rgba(148, 163, 184, 0.3)';
+      chartCtx.lineWidth = 1;
+      chartCtx.beginPath();
+      chartCtx.moveTo(pad.l, yOf(0));
+      chartCtx.lineTo(w - pad.r, yOf(0));
+      chartCtx.stroke();
+
+      // Step grid labels
+      chartCtx.fillStyle = '#94a3b8';
+      chartCtx.font = '10px system-ui, sans-serif';
+      chartCtx.textAlign = 'center';
+      for (let s = 1; s <= n; s++) {
+        chartCtx.fillText(String(s), xOf(s), h - 6);
+      }
+
+      // Draw F projection line
+      chartCtx.strokeStyle = '#38bdf8';
+      chartCtx.lineWidth = 2;
+      chartCtx.beginPath();
+      fProjs.forEach((v, i) => {
+        if (i === 0) chartCtx.moveTo(xOf(i + 1), yOf(v));
+        else chartCtx.lineTo(xOf(i + 1), yOf(v));
+      });
+      chartCtx.stroke();
+
+      // Draw |F| line
+      chartCtx.strokeStyle = '#fbbf24';
+      chartCtx.lineWidth = 2;
+      chartCtx.beginPath();
+      fMags.forEach((v, i) => {
+        if (i === 0) chartCtx.moveTo(xOf(i + 1), yOf(v));
+        else chartCtx.lineTo(xOf(i + 1), yOf(v));
+      });
+      chartCtx.stroke();
+
+      // Vertical cursor synced to currentStep
+      const cx = xOf(currentStep);
+      chartCtx.strokeStyle = 'rgba(255, 255, 255, 0.65)';
+      chartCtx.setLineDash([3, 3]);
+      chartCtx.beginPath();
+      chartCtx.moveTo(cx, pad.t);
+      chartCtx.lineTo(cx, h - pad.b);
+      chartCtx.stroke();
+      chartCtx.setLineDash([]);
+    }
+
+    chartCanvas.addEventListener('click', (e) => {
+      const rect = chartCanvas.getBoundingClientRect();
+      const padL = 34, padR = 12;
+      const frac = Math.max(0, Math.min(1, (e.clientX - rect.left - padL) / (rect.width - padL - padR)));
+      currentStep = 1 + frac * (data.frames.length - 1);
+      if (!opts.smooth) currentStep = Math.round(currentStep);
+      document.getElementById('frameSlider').value = currentStep;
+    });
+
+    /* =========================================================================
+       9. ANIMATION TICK
+    ========================================================================= */
+    function animate(now) {
+      const dt = Math.min(0.05, (now - lastTime) / 1000);
+      lastTime = now;
+
+      if (isPlaying && data.frames.length > 1) {
+        const rate = 1.15 * speed;
+        currentStep += playDir * rate * dt;
+
+        if (currentStep >= data.frames.length) {
+          if (opts.loop) {
+            currentStep = data.frames.length;
+            playDir = -1;
+          } else {
+            currentStep = 1;
+          }
+        } else if (currentStep <= 1) {
+          if (opts.loop) {
+            currentStep = 1;
+            playDir = 1;
+          } else {
+            currentStep = data.frames.length;
+          }
+        }
+
+        const slider = document.getElementById('frameSlider');
+        slider.value = opts.smooth ? currentStep : Math.round(currentStep);
+      }
+
+      render3D();
+      requestAnimationFrame(animate);
+    }
+
+    /* =========================================================================
+       10. INTERACTION (Orbit Drag, Wheel Zoom, Pinch, Buttons)
+    ========================================================================= */
+    let dragging = false;
+    let lastX = 0, lastY = 0;
+
+    canvas.addEventListener('pointerdown', (e) => {
+      dragging = true;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      canvas.setPointerCapture(e.pointerId);
+    });
+
+    canvas.addEventListener('pointermove', (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - lastX;
+      const dy = e.clientY - lastY;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      cam.targetYaw += dx * 0.008;
+      cam.targetPitch = Math.max(-1.45, Math.min(1.45, cam.targetPitch + dy * 0.008));
+    });
+
+    canvas.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointercancel', () => { dragging = false; });
+
+    canvas.addEventListener('wheel', (e) => {
+      e.preventDefault();
+      cam.zoom = Math.max(0.45, Math.min(2.6, cam.zoom * (e.deltaY > 0 ? 0.92 : 1.09)));
+    }, { passive: false });
+
+    // Controls wiring
+    const btnPlayPause = document.getElementById('btnPlayPause');
+    btnPlayPause.addEventListener('click', () => {
+      isPlaying = !isPlaying;
+      btnPlayPause.textContent = isPlaying ? '⏸ বিরতি' : '▶ চালান';
+    });
+
+    document.getElementById('btnPrev').addEventListener('click', () => {
+      isPlaying = false;
+      btnPlayPause.textContent = '▶ চালান';
+      currentStep = Math.max(1, Math.round(currentStep) - 1);
+      document.getElementById('frameSlider').value = currentStep;
+    });
+
+    document.getElementById('btnNext').addEventListener('click', () => {
+      isPlaying = false;
+      btnPlayPause.textContent = '▶ চালান';
+      currentStep = Math.min(data.frames.length, Math.round(currentStep) + 1);
+      document.getElementById('frameSlider').value = currentStep;
+    });
+
+    document.getElementById('frameSlider').addEventListener('input', (e) => {
+      isPlaying = false;
+      btnPlayPause.textContent = '▶ চালান';
+      currentStep = parseFloat(e.target.value);
+    });
+
+    document.getElementById('speedSlider').addEventListener('input', (e) => {
+      speed = parseFloat(e.target.value);
+      document.getElementById('lblSpeedVal').textContent = `${speed.toFixed(1)}x`;
+    });
+
+    document.getElementById('forceScaleSlider').addEventListener('input', (e) => {
+      opts.forceScale = parseFloat(e.target.value);
+      document.getElementById('lblForceScale').textContent = String(opts.forceScale);
+    });
+
+    const toggleMap = {
+      chkSmooth: 'smooth',
+      chkLoop: 'loop',
+      chkBonds: 'bonds',
+      chkCell: 'cell',
+      chkForces: 'forces',
+      chkTrail: 'trail',
+      chkLabels: 'labels',
+      chkVacancy: 'vacancy'
+    };
+    for (const [id, key] of Object.entries(toggleMap)) {
+      document.getElementById(id).addEventListener('change', (e) => {
+        opts[key] = e.target.checked;
+        if (key === 'smooth') {
+          document.getElementById('frameSlider').step = opts.smooth ? '0.01' : '1';
+        }
+      });
+    }
+
+    document.querySelectorAll('[data-view]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.view;
+        if (v === 'iso') { cam.targetYaw = 0.72; cam.targetPitch = 0.48; }
+        if (v === 'xy') { cam.targetYaw = 0; cam.targetPitch = 0; }
+        if (v === 'xz') { cam.targetYaw = 0; cam.targetPitch = 1.44; }
+        if (v === 'yz') { cam.targetYaw = Math.PI / 2; cam.targetPitch = 0; }
+      });
+    });
+
+    document.getElementById('btnResetView').addEventListener('click', () => {
+      cam.targetYaw = 0.72;
+      cam.targetPitch = 0.48;
+      cam.zoom = 1.0;
+    });
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    // PNG Export
+    document.getElementById('btnSavePng').addEventListener('click', () => {
+      const link = document.createElement('a');
+      link.download = `LiF_NEB_step_${Math.round(currentStep)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('বর্তমান ফ্রেম PNG হিসেবে সেভ হয়েছে!');
+    });
+
+    // Python Script Download
+    document.getElementById('btnDownloadPy').addEventListener('click', () => {
+      const pyScript = `import numpy as np
+import matplotlib.pyplot as plt
+from matplotlib.animation import FuncAnimation
+
+AXSF_DATA = """${DEFAULT_AXSF}"""
+
+def parse_axsf(text):
+    lines = [l.strip() for l in text.splitlines() if l.strip()]
+    frames, i = [], 0
+    while i < len(lines):
+        if lines[i].startswith("PRIMCOORD"):
+            n = int(lines[i + 1].split()[0])
+            atoms = []
+            for k in range(n):
+                p = lines[i + 2 + k].split()
+                atoms.append((p[0], float(p[1]), float(p[2]), float(p[3]),
+                              float(p[4]), float(p[5]), float(p[6])))
+            frames.append(atoms)
+            i += 2 + n
+        else:
+            i += 1
+    return frames
+
+frames = parse_axsf(AXSF_DATA)
+fig = plt.figure(figsize=(8, 7), facecolor="#0b1120")
+ax = fig.add_subplot(111, projection="3d")
+ax.set_facecolor("#0b1120")
+
+def update(idx):
+    ax.clear()
+    ax.set_facecolor("#0b1120")
+    atoms = frames[idx]
+    for i, (sym, x, y, z, fx, fy, fz) in enumerate(atoms):
+        color = "#fbbf24" if i == 1 else ("#a855f7" if sym == "Li" else "#22d3ee")
+        size = 240 if i == 1 else (160 if sym == "Li" else 210)
+        ax.scatter(x, y, z, c=color, s=size, edgecolors="white", linewidths=0.5)
+    # Migration trail
+    tx = [f[1][1] for f in frames]
+    ty = [f[1][2] for f in frames]
+    tz = [f[1][3] for f in frames]
+    ax.plot(tx, ty, tz, "--", color="#fbbf24", linewidth=2, alpha=0.8)
+    ax.set_title(f"LiF NEB Migration - Step {idx+1}/{len(frames)}", color="white")
+    ax.set_xlim(-6.5, 0.5); ax.set_ylim(-0.5, 6.5); ax.set_zlim(-0.5, 6.5)
+
+ani = FuncAnimation(fig, update, frames=len(frames), interval=500, repeat=True)
+plt.show()
+`;
+      const blob = new Blob([pyScript], { type: 'text/x-python' });
+      const link = document.createElement('a');
+      link.download = 'animate_lif.py';
+      link.href = URL.createObjectURL(blob);
+      link.click();
+      showToast('animate_lif.py ডাউনলোড হয়েছে!');
+    });
+
+    // Custom AXSF Modal
+    const modal = document.getElementById('axsfModal');
+    const textarea = document.getElementById('axsfTextarea');
+    document.getElementById('btnOpenAxsf').addEventListener('click', () => {
+      textarea.value = DEFAULT_AXSF;
+      modal.classList.add('open');
+    });
+    const closeModal = () => modal.classList.remove('open');
+    document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+    document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+    document.getElementById('btnParseAxsf').addEventListener('click', () => {
+      try {
+        data = parseAXSF(textarea.value);
+        currentStep = 1;
+        document.getElementById('frameSlider').max = data.frames.length;
+        document.getElementById('frameSlider').value = 1;
+        closeModal();
+        showToast(`${data.frames.length} টি ফ্রেম সফলভাবে লোড হয়েছে!`);
+      } catch (err) {
+        showToast('ত্রুটি: ' + err.message);
+      }
+    });
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      lastTime = performance.now();
+      requestAnimationFrame(animate);
+    });
+  </script>
+</body>
+</html>

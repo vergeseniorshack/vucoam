@@ -1,0 +1,39 @@
+&CONTROL
+    outdir = './modulus'
+    pseudo_dir = './pseudo'
+    prefix = 'MgO_shr_m010'
+    tprnfor = .true.
+    tstress = .true.
+    calculation = 'scf'
+    verbosity = 'high'
+/
+&SYSTEM
+    ibrav = 0
+    nat = 8
+    ntyp = 2
+    ecutwfc = 90
+    ecutrho = 540
+    occupations = 'fixed'
+/
+&ELECTRONS
+    conv_thr = 1.0d-8
+    mixing_beta = 0.7
+/
+ATOMIC_SPECIES
+    Mg 24.305 Mg.pbe-n-kjpaw_psl.0.3.0.UPF
+    O 15.999 O.pbe-n-kjpaw_psl.0.1.UPF
+K_POINTS automatic
+    6 6 6 0 0 0
+Atomic_POSITIONS crystal
+    Mg  0.0  0.0  0.0
+    Mg  0.0  0.5  0.5
+    Mg  0.5  0.0  0.5
+    Mg  0.5  0.5  0.0
+    O   0.5  0.0  0.0
+    O   0.5  0.5  0.5
+    O   0.0  0.0  0.5
+    O   0.0  0.5  0.0 
+CELL_PARAMETERS angstrom
+  4.249  0.0  0.0
+  -0.04249  4.249  0.0
+  0.0  0.0  4.249

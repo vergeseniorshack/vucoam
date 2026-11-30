@@ -1,0 +1,29 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+# Quantum ESPRESSO scratch and wavefunction data — never commit these
+outdir/
+MgO/
+LiF/
+generated/
+tmp/
+*.save/
+*.wfc*
+*.hub*
+CRASH
+*.restart
+
+# Pseudopotentials: name and source them in the README instead of uploading
+*.UPF
+*.upf
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+*~
+phonon/
+modulus/

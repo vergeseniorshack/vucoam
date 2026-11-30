@@ -1,0 +1,14 @@
+scan,name,ecutwfc,ecutrho,k_grid,energy_ry,step_mev_per_atom,pressure_kbar,converged
+ecutwfc,LiF_30,30,640,8,-63.14321684,,-166.91,
+ecutwfc,LiF_40,40,640,8,-63.15996189,-113.914,-17.14,
+ecutwfc,LiF_50,50,640,8,-63.16018457,-1.515,-11.49,
+ecutwfc,LiF_60,60,640,8,-63.16022025,-0.243,-11.52,converged - chosen
+ecutwfc,LiF_70,70,640,8,-63.16023742,-0.117,-12.85,
+ecutwfc,LiF_80,80,640,8,-63.16027347,-0.245,-12.95,
+ecutrho,LiF_r360,60,360,8,-63.16021832,,-11.53,
+ecutrho,LiF_r480,60,480,8,-63.16022044,-0.014,-11.52,converged - chosen (dual 8x)
+ecutrho,LiF_r640,60,640,8,-63.16022025,0.001,-11.52,
+kpoints,LiF_k4,60,640,4,-63.16008540,,-12.29,
+kpoints,LiF_k6,60,640,6,-63.16021884,-0.908,-12.65,converged - vc-relax used 8x8x8 for stress margin
+kpoints,LiF_k8,60,640,8,-63.16022025,-0.010,-11.52,used in vc-relax (stress margin)
+kpoints,LiF_k10,60,640,10,-63.16022028,-0.000,-12.46,

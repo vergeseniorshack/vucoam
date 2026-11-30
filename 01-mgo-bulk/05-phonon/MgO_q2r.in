@@ -1,0 +1,5 @@
+&INPUT
+  fildyn = 'MgO.dyn'
+  zasr   = 'crystal'
+  flfrc  = 'MgO.fc'
+/

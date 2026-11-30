@@ -1,0 +1,8 @@
+&DOS
+    prefix = 'MgO_scf'
+    outdir = './MgO/'
+    Emin = -15.0
+    Emax = 20.0
+    DeltaE = 0.01
+    fildos = 'MgO_dos'
+/

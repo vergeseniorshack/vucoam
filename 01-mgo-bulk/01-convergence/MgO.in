@@ -1,0 +1,30 @@
+&CONTROL
+    outdir = './MgO/'
+    pseudo_dir = './pseudo'
+    prefix = 'MgO_30wfc'
+    tprnfor = .true.
+    tstress = .true.
+    calculation = 'scf'
+    verbosity = 'high'
+/
+&SYSTEM
+    ibrav = 2
+    A = 4.212
+    nat = 2
+    ntyp = 2
+    ecutwfc = 30
+    ecutrho = 560
+    occupations = 'fixed'
+/
+&ELECTRONS
+    conv_thr = 1.0d-8
+    mixing_beta = 0.7
+/
+ATOMIC_SPECIES
+    Mg 24.305 Mg.pbe-n-kjpaw_psl.0.3.0.UPF
+    O 15.999 O.pbe-n-kjpaw_psl.0.1.UPF
+K_POINTS automatic
+    8 8 8 0 0 0
+ATOMIC_POSITIONS crystal
+    Mg 0.0 0.0 0.0
+    O 0.5 0.5 0.5 

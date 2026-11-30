@@ -1,0 +1,14 @@
+# My Miniforge environment. Quantum ESPRESSO is the conda-forge
+# package `qe` (my install: PWSCF v.7.5, verified 23 Dec 2026).
+# Recreate it with: conda env create -f environment.yml
+# Then activate before running: conda activate dft_lab
+name: dft_lab
+channels:
+  - conda-forge
+dependencies:
+  - qe
+  - ase
+  - pymatgen
+  - pandas
+  - numpy
+  - matplotlib

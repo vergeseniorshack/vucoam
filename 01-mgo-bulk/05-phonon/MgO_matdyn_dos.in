@@ -1,0 +1,11 @@
+&INPUT
+  asr      = 'crystal'
+  amass(1) = 24.3050
+  amass(2) = 15.9990
+  flfrc    = 'MgO.fc'
+  flfrq    = 'MgO.dos.freq'
+  dos      = .true.
+  fldos    = 'MgO.phdos'
+  nk1      = 24, nk2 = 24, nk3 = 24
+  deltaE   = 1.0
+/
